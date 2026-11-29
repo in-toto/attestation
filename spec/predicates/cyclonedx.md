@@ -1,8 +1,8 @@
 # Predicate type: CycloneDX
 
-Type URI: https://cyclonedx.org/bom
+Type URI: https://cyclonedx.org/bom/v1.4
 
-Version: CycloneDX document version declared by `specVersion`
+Version: 1.4
 
 ## Purpose
 
@@ -30,10 +30,11 @@ The schema of this predicate type is documented in the
 The parsing rules for the embedded document are documented in the
 [CycloneDX Specification].
 
-The predicate type is `https://cyclonedx.org/bom`. The embedded document's
-`specVersion` identifies its CycloneDX schema version; the BOM's `version`
-field identifies a revision of that BOM, not a schema version. A change to
-`specVersion` does not by itself require a different predicate type.
+The predicate type includes the CycloneDX schema version:
+`https://cyclonedx.org/bom/v1.4` identifies a CycloneDX 1.4 document. The
+embedded document's `specVersion` must be `1.4` to match this predicate type.
+The BOM's `version` field identifies a revision of that BOM, not a schema
+version.
 
 Consumers must select validation rules for the declared document version.
 Recognizing the predicate type alone does not establish that a consumer
@@ -44,11 +45,6 @@ not be treated as satisfying such a policy.
 
 Development schemas and release candidates must be identified as such;
 this specification does not imply support for an unreleased schema.
-
-The versioned URI used in the previous example,
-`https://cyclonedx.org/bom/v1.4`, differs from the official CycloneDX
-predicate type. Correcting the example does not define an alias or require
-consumers to silently rewrite existing signed statements.
 
 ### Fields
 
@@ -75,7 +71,7 @@ actual digest when producing an attestation.
       }
     }
   ],
-  "predicateType": "https://cyclonedx.org/bom",
+  "predicateType": "https://cyclonedx.org/bom/v1.4",
   "predicate": {
     "bomFormat": "CycloneDX",
     "specVersion": "1.4",
@@ -102,8 +98,8 @@ actual digest when producing an attestation.
 ## Changelog and Migrations
 
 Clarify document-version selection and profile validation, and align the
-example predicate type with the official CycloneDX URI. The example retains
-a released CycloneDX 1.4 document; it does not add native safety fields.
+Type URI with the versioned predicate type used in the example. The example
+retains a released CycloneDX 1.4 document.
 
 [Attestation]: ../README.md
 [CycloneDX standard]: https://cyclonedx.org/specification/overview
