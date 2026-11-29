@@ -95,8 +95,8 @@ monotonic principle.
 -   Timestamps must use RFC 3339 UTC syntax ending in `Z`.
 -   Consumers must verify the subject digest against the artifact being assessed.
 -   Document digests cover the exact referenced bytes, before parsing. Consumers
-  must support and verify the declared digest algorithms before relying on
-  those documents. Multiple declared digests must all verify.
+  must ignore unrecognized or unaccepted digest algorithms and must verify at
+  least one digest using an algorithm their trust policy considers secure.
 -   A URL or document selector alone is insufficient for an integrity decision.
 -   Context matching must consider the system revision, intended use, and
   assumptions. An artifact digest match alone does not establish applicability.
