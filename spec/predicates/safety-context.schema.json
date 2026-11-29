@@ -225,16 +225,16 @@
           "minProperties": 1,
           "additionalProperties": {
             "type": "string",
-            "pattern": "^[a-fA-F0-9]+$"
+            "pattern": "^[a-f0-9]+$"
           },
           "properties": {
             "sha256": {
               "type": "string",
-              "pattern": "^[a-fA-F0-9]{64}$"
+              "pattern": "^[a-f0-9]{64}$"
             },
             "sha512": {
               "type": "string",
-              "pattern": "^[a-fA-F0-9]{128}$"
+              "pattern": "^[a-f0-9]{128}$"
             }
           }
         }
