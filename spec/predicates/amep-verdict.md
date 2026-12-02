@@ -288,9 +288,11 @@ Implementations: the Python package `amep-protocol` (module
 `amep_protocol.verdicts`) and the npm package `@stafordtituss/amep` (export
 `@stafordtituss/amep/verdict`). Both sign statements in [DSSE] envelopes, and
 a differential test checks that they produce byte-identical statements for all
-287 AMEP conformance vectors (three suites). Both take the artifact subjects as
+386 AMEP conformance vectors of release 0.3.5 (three suites). Both take the artifact subjects as
 an optional argument, and use the packet as the subject without it. Both are by
-the same author.
+the same author. An implementation by another author, written from the AMEP
+specification alone (zambo-amep-verify), agrees with them on all 350 vectors of
+the core suite.
 
 Outside use: the Verifiable Agent Trust Envelope project keeps signed verdict
 envelopes for its lost-response and recovery case under `reference/amep/`. Its
