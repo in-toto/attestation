@@ -95,6 +95,29 @@ the authority cannot be established, and a verifier MUST NOT treat it as
 A `deny` statement is evidence of a correct refusal. It is not evidence that the
 call occurred, and a verifier MUST NOT accept it as proof of an effect.
 
+A producer MUST emit one statement per decision, including decisions that deny or
+abstain. A record that shows what an agent was allowed to do, but not what it was
+refused, cannot show that a gate enforced anything.
+
+## Subject binding in CI profiles
+
+A runtime decision binds the tool artifact. A decision taken during CI — a gate
+approving a test run, a policy denial on a build step — also concerns a source
+tree, and a commit SHA does not identify that tree stably: a rebase or a squash
+produces a new commit whose tree is byte-identical, so a verifier that pins the
+commit rejects a statement that should still hold.
+
+A profile MAY therefore add a second `subject` entry naming the tree:
+
+```json
+{ "name": "git+https://github.com/org/repo", "digest": { "gitTree": "<tree hash>" } }
+```
+
+The artifact digest remains the binding one, and a verifier MUST reject a
+statement whose tree digest is absent when its profile requires it. `DigestSet`
+is open-ended and `gitTree` is a proposal here rather than an established key
+(question 4).
+
 ## Questions for review
 
 1. Should this be a new predicate, or a `kind` field on [Runtime Traces]?
@@ -102,5 +125,7 @@ call occurred, and a verifier MUST NOT accept it as proof of an effect.
    name the tool artifact as above?
 3. DSSE does not fix a signature algorithm, and current tooling verifies ECDSA
    and Ed25519. Is a `keyId` convention the right way to carry ML-DSA-87?
+4. Is `gitTree` the right digest key for a source tree in `subject`, or should
+   the tree be named by URI with the digest left to the profile?
 
 [Runtime Traces]: runtime-trace.md
