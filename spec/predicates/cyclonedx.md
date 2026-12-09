@@ -1,8 +1,8 @@
 # Predicate type: CycloneDX
 
-Type URI: https://cyclonedx.org/bom/v1.4
+Type URI: https://cyclonedx.org/bom/v1
 
-Version: 1.4
+Version: 1
 
 ## Purpose
 
@@ -30,18 +30,16 @@ The schema of this predicate type is documented in the
 The parsing rules for the embedded document are documented in the
 [CycloneDX Specification].
 
-The predicate type includes the CycloneDX schema version:
-`https://cyclonedx.org/bom/v1.4` identifies a CycloneDX 1.4 document. The
-embedded document's `specVersion` must be `1.4` to match this predicate type.
-The BOM's `version` field identifies a revision of that BOM, not a schema
-version.
+The predicate type `https://cyclonedx.org/bom/v1` identifies the
+CycloneDX 1 family of JSON BOMs. The embedded BOM's `specVersion` must
+identify a CycloneDX 1.x schema. The BOM's `version` field identifies the
+revision of that BOM.
 
-Consumers must select validation rules for the declared document version.
-Recognizing the predicate type alone does not establish that a consumer
-supports that version, every capability it contains, or an application
-profile. A policy that requires a particular capability or profile must
-check that requirement explicitly. Unsupported versions or semantics must
-not be treated as satisfying such a policy.
+Consumers must validate the BOM against the schema for its declared
+`specVersion` and reject BOMs that declare an unsupported schema version
+for this predicate type. When a policy requires a particular capability
+or profile, consumers must verify that the BOM meets the requirement and
+that they can interpret the relevant data.
 
 Development schemas and release candidates must be identified as such;
 this specification does not imply support for an unreleased schema.
@@ -71,7 +69,7 @@ actual digest when producing an attestation.
       }
     }
   ],
-  "predicateType": "https://cyclonedx.org/bom/v1.4",
+  "predicateType": "https://cyclonedx.org/bom/v1",
   "predicate": {
     "bomFormat": "CycloneDX",
     "specVersion": "1.4",
@@ -97,9 +95,10 @@ actual digest when producing an attestation.
 
 ## Changelog and Migrations
 
-Clarify document-version selection and profile validation, and align the
-Type URI with the versioned predicate type used in the example. The example
-retains a released CycloneDX 1.4 document.
+Use a major-version predicate URI for CycloneDX 1 documents. Producers
+migrating from an earlier CycloneDX predicate URI must issue new
+attestations with `https://cyclonedx.org/bom/v1` and preserve the embedded
+BOM's `specVersion`.
 
 [Attestation]: ../README.md
 [CycloneDX standard]: https://cyclonedx.org/specification/overview

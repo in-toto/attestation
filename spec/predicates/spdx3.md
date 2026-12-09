@@ -34,9 +34,9 @@ document family. Consumers must determine the embedded document's version
 and applicable profiles using the version identification and conformance
 rules defined by the corresponding SPDX specification.
 
-The predicate URI alone does not establish support for every SPDX 3 minor
-version or profile. Consumers must validate against the applicable upstream
-model, serialization rules, and profile constraints. A JSON-LD context
+The attestation framework's [versioning rules] govern predicate type
+versioning. Consumers must validate against the applicable SPDX model,
+serialization rules, and profile constraints. A JSON-LD context
 alone is not sufficient evidence of profile conformance.
 
 When a policy requires a profile, consumers must verify both the profile's
@@ -80,3 +80,4 @@ document.
 [SPDX 3 scope]: https://spdx.github.io/spdx-spec/v3.0/scope/
 [SPDX specification]: https://spdx.dev/use/specifications/
 [SPDX generation tool]: https://spdx.dev/resources/tools/
+[versioning rules]: ../versioning.md
