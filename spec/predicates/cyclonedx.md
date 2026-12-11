@@ -53,10 +53,19 @@ The `predicate` contains a JSON-encoded CycloneDX BOM.
 The `subject` contains whatever software artifacts are to be associated with
 this CycloneDX BOM document.
 
+When the BOM's `metadata.component` represents a Statement subject and
+includes `hashes`, at least one of those hashes MUST match an entry in that
+subject's `digest` by algorithm and digest value. Consumers verifying this
+association MUST use an algorithm they consider secure, as specified by the
+[DigestSet] rules.
+
 ## Example
 
-The digest below is illustrative and must be replaced with the artifact's
-actual digest when producing an attestation.
+The BOM's `metadata.component` describes the artifact named in
+`subject[0]`. The same SHA-256 digest appears as `subject[0].digest.sha256`
+in the Statement and as a hash with `alg` set to `SHA-256` in the BOM.
+Replace the illustrative digest in both fields with the artifact's actual
+digest when producing an attestation.
 
 ```json
 {
@@ -105,3 +114,4 @@ BOM's `specVersion`.
 [CycloneDX Capabilities]: https://cyclonedx.org/capabilities/
 [CycloneDX Specification]: https://cyclonedx.org/specification/overview/
 [CycloneDX BOM generation tool]: https://cyclonedx.org/tool-center
+[DigestSet]: ../v1/digest_set.md
