@@ -12,6 +12,7 @@ community! Please see our [New Predicate Guidelines].
 This directory contains predicate specification types that have gone through
 our [vetting process], and may be of general interest:
 
+-   [Agent Tool Call]: A governance decision about an action taken by an agent.
 -   [CycloneDX]: CycloneDX BOM for software artifacts.
 <!-- markdownlint-disable-next-line MD059 -->
 -   [Link]: For migration from [in-toto 0.9].
@@ -33,6 +34,7 @@ our [vetting process], and may be of general interest:
     on software artifacts.
 
 [CycloneDX]: https://cyclonedx.org/
+[Agent Tool Call]: agent-tool-call.md
 [Link]: link.md
 [New Predicate Guidelines]: ../../docs/new_predicate_guidelines.md
 [Release]: release.md
