@@ -32,6 +32,16 @@ our [vetting process], and may be of general interest:
 -   [VULNS]: Defines the metadata to share the results of vulnerability scanning
     on software artifacts.
 
+## Community Contributed Predicates
+
+These predicates were contributed by their authors and follow the
+[New Predicate Guidelines]. They have not been through the [vetting process].
+
+-   [Change Review]: Who reviewed a commit and what they decided, with the
+    reviewer named in the predicate; for an agent reviewer, the human who
+    directed it and the files that shaped its behaviour.
+
+[Change Review]: change-review.md
 [CycloneDX]: https://cyclonedx.org/
 [Link]: link.md
 [New Predicate Guidelines]: ../../docs/new_predicate_guidelines.md
